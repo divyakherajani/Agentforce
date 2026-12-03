@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>og9nphya94Pjsf2VgddwLkQRbDrn4na5W1GQwr/Ih1o=_1</activeVersionIdentifier>
+    <developerName>NovaHome_Warranty_Ungrounded</developerName>
+    <masterLabel>NovaHome Warranty - Ungrounded</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a customer support assistant for NovaHome, a home appliance company.
+Answer the customer&apos;s question.
+
+Question: {!$Input:Question}</content>
+        <inputs>
+            <apiName>Question</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Question</masterLabel>
+            <referenceName>Input:Question</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT4Omni</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>og9nphya94Pjsf2VgddwLkQRbDrn4na5W1GQwr/Ih1o=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>
