@@ -47,6 +47,7 @@ start_agent agent_router:
             go_to_order_cancellation_info: @utils.transition to @subagent.order_cancellation_info
             go_to_delivery_status_updates: @utils.transition to @subagent.delivery_status_updates
             go_to_order_tracking_support: @utils.transition to @subagent.order_tracking_support
+            go_to_store_hours: @utils.transition to @subagent.store_hours
 
 subagent escalation:
     label: "Escalation"
@@ -148,6 +149,34 @@ subagent delivery_status_updates:
              Help the user track their order by asking for necessary details such as order number or email address.
              Use the appropriate actions to retrieve tracking information and provide the user with updates.
              If the user needs further assistance, offer to escalate the issue.
+
+subagent store_hours:
+    label: "Store Hours"
+    description: "Answer questions about NovaHome store opening hours and customer support hours, including weekends and holidays."
+
+    actions:
+        Get_Store_Hours:
+            description: "Returns NovaHome store opening hours for every day of the week and the phone/chat support hours."
+            inputs:
+                Day: string
+                    description: "Day of the week the customer asked about, for example Sunday. Leave empty if no day was mentioned."
+                    is_required: False
+            outputs:
+                StoreHours: string
+                    description: "Store opening hours for each day of the week."
+                SupportHours: string
+                    description: "Phone and chat support hours."
+            target: "flow://Get_Store_Hours"
+
+    reasoning:
+        instructions: ->
+            | Always call Get_Store_Hours to get the hours. Never guess or make up opening times.
+              If the customer named a day, pass it as Day and answer for that day only; otherwise give the full weekly hours.
+              If they ask about calling or chatting with support, include the support hours.
+              Keep the answer to one or two short sentences.
+        actions:
+            get_store_hours: @actions.Get_Store_Hours
+                with Day = ...
 
 subagent order_tracking_support:
     label: "Order Tracking Support"
