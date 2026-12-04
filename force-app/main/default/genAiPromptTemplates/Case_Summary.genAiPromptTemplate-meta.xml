@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>og9nphya94Pjsf2VgddwLkQRbDrn4na5W1GQwr/Ih1o=_1</activeVersionIdentifier>
+    <description>Field generation template that writes a short support summary of a case into Case.AI_Summary__c.</description>
+    <developerName>Case_Summary</developerName>
+    <masterLabel>Case Summary</masterLabel>
+    <overridable>false</overridable>
+    <relatedEntity>Case</relatedEntity>
+    <relatedField>Case.AI_Summary__c</relatedField>
+    <templateVersions>
+        <content>You are a NovaHome customer support assistant. Write a summary of the support case below for an agent who is picking it up for the first time.
+
+Use ONLY the case details provided. Do not invent order numbers, dates, names or outcomes. If a detail is missing, leave it out.
+
+Case details:
+- Subject: {!$Input:Case.Subject}
+- Description: {!$Input:Case.Description}
+- Status: {!$Input:Case.Status}
+- Priority: {!$Input:Case.Priority}
+- Origin: {!$Input:Case.Origin}
+- Type: {!$Input:Case.Type}
+- Reason: {!$Input:Case.Reason}
+- Account: {!$Input:Case.Account.Name}
+- Contact: {!$Input:Case.Contact.Name}
+
+Format the summary as three short lines, plain text, no markdown:
+Issue: what the customer needs, in one sentence.
+Status: current status and priority, and anything urgent.
+Next step: the single most useful next action for the agent.</content>
+        <inputs>
+            <apiName>RelatedEntity</apiName>
+            <definition>SOBJECT://Case</definition>
+            <masterLabel>Case</masterLabel>
+            <referenceName>Input:Case</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT4Omni</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>og9nphya94Pjsf2VgddwLkQRbDrn4na5W1GQwr/Ih1o=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__fieldCompletion</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>
